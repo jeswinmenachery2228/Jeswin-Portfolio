@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b1020;
+  --color-surface: #121a2b;
+  --color-raised: #182238;
+  --color-line: #2a3852;
+  --color-blue: #4f8cff;
+  --color-violet: #9b7bff;
+  --color-ink: #eaf0fa;
+  --color-muted: #a9b4c7;
+  --color-faint: #7d8aa3;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-orbit: orbit 40s linear infinite;
+  --animate-bob: bob 2s ease-in-out infinite;
+
+  @keyframes orbit {
+    to {
+      stroke-dashoffset: -480;
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translateY(6px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(40px, -30px, 0) scale(1.08);
+    }
+  }
+  @keyframes blink {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    50.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(79 140 255 / 0.35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Fine background grid used in the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(42 56 82 / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(42 56 82 / 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* Gradient text for a small number of focal words only */
+.text-gradient {
+  background: linear-gradient(100deg, #7fa9ff 0%, #4f8cff 40%, #9b7bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card with a subtle gradient border that brightens on hover */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgb(24 34 56 / 0.7), rgb(18 26 43 / 0.9));
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.card-hover:hover {
+  border-color: rgb(79 140 255 / 0.45);
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04) inset,
+    0 24px 50px -24px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(79 140 255 / 0.08),
+    0 10px 40px -12px rgb(79 140 255 / 0.25);
+}
+
+/* Native dialog used for project details */
+dialog.project-dialog {
+  max-width: min(960px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  width: 100%;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+dialog.project-dialog::backdrop {
+  background: rgb(5 8 18 / 0.72);
+  backdrop-filter: blur(6px);
+}
+dialog.project-dialog[open] {
+  animation: dialog-in 220ms ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Thin scrollbar for the dialog body */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3852 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
